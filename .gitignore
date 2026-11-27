@@ -1,0 +1,4 @@
+shots/
+raw/
+*.py
+__pycache__/
