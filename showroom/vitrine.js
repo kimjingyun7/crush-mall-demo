@@ -12,68 +12,71 @@
   window.__CRUSH3D_BOOTED = true;
 
   var TEX_SRC = {
-    sweat: 'assets/sweat.webp',
-    black: 'assets/black_puffer.webp',
-    beige: 'assets/beige_puffer.webp'
+    nordic_grey: 'assets/nordic_grey.webp',
+    boucle_cream: 'assets/boucle_cream.webp',
+    plaid_brown: 'assets/plaid_brown.webp',
+    nordic_blue_sweater: 'assets/nordic_blue_sweater.webp',
+    tweed_blue_belt: 'assets/tweed_blue_belt.webp',
+    sweat_grey_art: 'assets/sweat_grey_art.webp',
+    cardigan_blue_btn: 'assets/cardigan_blue_btn.webp',
+    fur_ivory: 'assets/fur_ivory.webp',
+    puffer_black_knit: 'assets/puffer_black_knit.webp',
+    tweed_brown_patch: 'assets/tweed_brown_patch.webp'
   };
 
-  // 15벌: 같은 누끼 3종을 컬러 틴트로 은은하게 변주
+  var OUTER_LINK = '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/';
+  var TOP_LINK = '/category/%EC%83%81%EC%9D%98/43/';
+
+  // 10벌 (실제 옷 사진 누끼) — 컬러 틴트 없이 원본 색감 그대로
   var GARMENTS = {
-    beige1: { tex: 'beige', tint: 0xffffff, cat: '아우터', label: 'OUTER · NEW',
-      name: '베이지 사선 퀼팅 리본 후드 패딩', price: 96000, fabric: '폴리에스터 100% · 웰론 충전', fit: '슬림 A라인',
-      link: '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/' },
-    beige2: { tex: 'beige', tint: 0xfff6e8, cat: '아우터', label: 'OUTER · NEW',
-      name: '크림 사선 퀼팅 후드 패딩', price: 98000, fabric: '폴리에스터 100% · 웰론 충전', fit: '슬림 A라인',
-      link: '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/' },
-    beige3: { tex: 'beige', tint: 0xf3e7d6, cat: '아우터', label: 'OUTER · NEW',
-      name: '오트밀 퀼팅 리본 패딩', price: 94000, fabric: '폴리에스터 100% · 웰론 충전', fit: '레귤러 핏',
-      link: '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/' },
-    beige4: { tex: 'beige', tint: 0xe9dac4, cat: '아우터', label: 'OUTER · NEW',
-      name: '모카 사선 퀼팅 후드 패딩', price: 96000, fabric: '폴리에스터 100% · 웰론 충전', fit: '슬림 A라인',
-      link: '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/' },
-    beige5: { tex: 'beige', tint: 0xf6e2dd, cat: '아우터', label: 'OUTER · NEW',
-      name: '블러시 퀼팅 리본 후드 패딩', price: 92000, fabric: '폴리에스터 100% · 웰론 충전', fit: '크롭 숏 기장',
-      link: '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/' },
-    black1: { tex: 'black', tint: 0xffffff, cat: '아우터', label: 'OUTER · NEW',
-      name: '블랙 스트랩 후드 경량 숏패딩', price: 89000, fabric: '나일론 100% · 덕다운 90/10', fit: '크롭 숏 기장',
-      link: '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/' },
-    black2: { tex: 'black', tint: 0xe4ebf7, cat: '아우터', label: 'OUTER · NEW',
-      name: '네이비 스트랩 후드 숏패딩', price: 89000, fabric: '나일론 100% · 덕다운 90/10', fit: '크롭 숏 기장',
-      link: '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/' },
-    black3: { tex: 'black', tint: 0xeeeeee, cat: '아우터', label: 'OUTER · NEW',
-      name: '차콜 스트랩 후드 경량 패딩', price: 87000, fabric: '나일론 100% · 덕다운 90/10', fit: '레귤러 핏',
-      link: '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/' },
-    black4: { tex: 'black', tint: 0xe8ecdd, cat: '아우터', label: 'OUTER · NEW',
-      name: '카키 스트랩 후드 숏패딩', price: 89000, fabric: '나일론 100% · 덕다운 90/10', fit: '크롭 숏 기장',
-      link: '/category/%EC%95%84%EC%9A%B0%ED%84%B0/42/' },
-    sweat1: { tex: 'sweat', tint: 0xffffff, cat: '상의', label: 'TOP · NEW',
-      name: '차콜 체크 엘보패치 맨투맨', price: 48000, fabric: '코튼 80% · 폴리에스터 20%', fit: '레귤러 핏',
-      link: '/category/%EC%83%81%EC%9D%98/43/' },
-    sweat2: { tex: 'sweat', tint: 0xfdf4e6, cat: '상의', label: 'TOP · NEW',
-      name: '오트밀 체크 맨투맨', price: 48000, fabric: '코튼 80% · 폴리에스터 20%', fit: '레귤러 핏',
-      link: '/category/%EC%83%81%EC%9D%98/43/' },
-    sweat3: { tex: 'sweat', tint: 0xe7e9ee, cat: '상의', label: 'TOP · NEW',
-      name: '그레이 체크 엘보패치 맨투맨', price: 46000, fabric: '코튼 80% · 폴리에스터 20%', fit: '레귤러 핏',
-      link: '/category/%EC%83%81%EC%9D%98/43/' },
-    sweat4: { tex: 'sweat', tint: 0xe6ead9, cat: '상의', label: 'TOP · NEW',
-      name: '세이지 체크 맨투맨', price: 48000, fabric: '코튼 80% · 폴리에스터 20%', fit: '레귤러 핏',
-      link: '/category/%EC%83%81%EC%9D%98/43/' },
-    sweat5: { tex: 'sweat', tint: 0xf6e3e1, cat: '상의', label: 'TOP · NEW',
-      name: '로즈 체크 엘보패치 맨투맨', price: 48000, fabric: '코튼 80% · 폴리에스터 20%', fit: '레귤러 핏',
-      link: '/category/%EC%83%81%EC%9D%98/43/' },
-    sweat6: { tex: 'sweat', tint: 0xf7efe2, cat: '상의', label: 'TOP · NEW',
-      name: '크림 체크 맨투맨', price: 50000, fabric: '코튼 80% · 폴리에스터 20%', fit: '레귤러 핏',
-      link: '/category/%EC%83%81%EC%9D%98/43/' }
+    nordic_grey: { tex: 'nordic_grey', tint: 0xffffff, cat: '상의·니트', label: 'KNIT · NEW',
+      name: '그레이 노르딕 집업 니트 가디건', price: 89000, fabric: '울 60% · 나일론 40%', fit: '레귤러 핏',
+      link: TOP_LINK },
+    boucle_cream: { tex: 'boucle_cream', tint: 0xffffff, cat: '아우터', label: 'OUTER · NEW',
+      name: '크림 부클 플리스 크롭 자켓', price: 98000, fabric: '폴리에스터 100% · 보아 플리스', fit: '크롭 숏 기장',
+      link: OUTER_LINK },
+    plaid_brown: { tex: 'plaid_brown', tint: 0xffffff, cat: '아우터', label: 'OUTER · NEW',
+      name: '브라운 체크 퀼팅 셔켓', price: 92000, fabric: '울 50% · 폴리에스터 50%', fit: '오버사이즈 레귤러',
+      link: OUTER_LINK },
+    nordic_blue_sweater: { tex: 'nordic_blue_sweater', tint: 0xffffff, cat: '상의·니트', label: 'KNIT · NEW',
+      name: '아이스블루 노르딕 니트 풀오버', price: 79000, fabric: '울 55% · 아크릴 45%', fit: '레귤러 핏',
+      link: TOP_LINK },
+    tweed_blue_belt: { tex: 'tweed_blue_belt', tint: 0xffffff, cat: '아우터', label: 'OUTER · NEW',
+      name: '블루 트위드 벨티드 자켓', price: 118000, fabric: '울 40% · 폴리에스터 60%', fit: '벨티드 슬림 핏',
+      link: OUTER_LINK },
+    sweat_grey_art: { tex: 'sweat_grey_art', tint: 0xffffff, cat: '상의·니트', label: 'KNIT · NEW',
+      name: '그레이 일러스트 맨투맨', price: 48000, fabric: '코튼 80% · 폴리에스터 20%', fit: '레귤러 핏',
+      link: TOP_LINK },
+    cardigan_blue_btn: { tex: 'cardigan_blue_btn', tint: 0xffffff, cat: '상의·니트', label: 'KNIT · NEW',
+      name: '블루 버튼 니트 가디건', price: 72000, fabric: '울 50% · 나일론 50%', fit: '레귤러 핏',
+      link: TOP_LINK },
+    fur_ivory: { tex: 'fur_ivory', tint: 0xffffff, cat: '아우터', label: 'OUTER · NEW',
+      name: '아이보리 퍼카라 울 집업', price: 105000, fabric: '울 50% · 폴리에스터 50%', fit: '레귤러 핏',
+      link: OUTER_LINK },
+    puffer_black_knit: { tex: 'puffer_black_knit', tint: 0xffffff, cat: '아우터', label: 'OUTER · NEW',
+      name: '블랙 패딩 니트 소매 집업', price: 88000, fabric: '나일론 100% · 덕다운 90/10', fit: '크롭 숏 기장',
+      link: OUTER_LINK },
+    tweed_brown_patch: { tex: 'tweed_brown_patch', tint: 0xffffff, cat: '아우터', label: 'OUTER · NEW',
+      name: '브라운 트위드 엘보패치 자켓', price: 115000, fabric: '울 45% · 폴리에스터 55%', fit: '레귤러 핏',
+      link: OUTER_LINK }
   };
 
-  var ALL_IDS = ['beige1', 'black1', 'sweat1', 'beige2', 'black2', 'sweat2',
-    'beige3', 'black3', 'sweat3', 'beige4', 'black4', 'sweat4',
-    'beige5', 'sweat5', 'sweat6'];
+  // 전체 탭은 10벌 + 앞뒤로 섞은 5벌 = 15벌로 레일을 채운다
+  var ALL_IDS = ['nordic_grey', 'puffer_black_knit', 'cardigan_blue_btn', 'tweed_brown_patch', 'sweat_grey_art',
+    'boucle_cream', 'plaid_brown', 'tweed_blue_belt', 'fur_ivory', 'nordic_blue_sweater',
+    'sweat_grey_art2', 'nordic_grey2', 'puffer_black_knit2', 'plaid_brown2', 'tweed_blue_belt2'];
+
+  // 반복 배치용 복제본 — 같은 상품(같은 누끼·이름)을 다른 자리에 한 번 더
+  ['sweat_grey_art', 'nordic_grey', 'puffer_black_knit', 'plaid_brown', 'tweed_blue_belt'].forEach(function (id) {
+    var src = GARMENTS[id];
+    GARMENTS[id + '2'] = { tex: src.tex, tint: src.tint, cat: src.cat, label: src.label,
+      name: src.name, price: src.price, fabric: src.fabric, fit: src.fit, link: src.link };
+  });
 
   var CATS = [
-    { id: 'all',   name: '전체',  ids: ALL_IDS },
-    { id: 'outer', name: '아우터', ids: ['beige1', 'black1', 'beige2', 'black2', 'beige3', 'black3', 'beige4', 'black4', 'beige5'] },
-    { id: 'top',   name: '상의',  ids: ['sweat1', 'sweat2', 'sweat3', 'sweat4', 'sweat5', 'sweat6'] }
+    { id: 'all',   name: '전체',    ids: ALL_IDS, gap: 0.84 },
+    { id: 'outer', name: '아우터',  ids: ['boucle_cream', 'plaid_brown', 'tweed_blue_belt', 'fur_ivory', 'puffer_black_knit', 'tweed_brown_patch'], gap: 1.02 },
+    { id: 'top',   name: '상의·니트', ids: ['nordic_grey', 'nordic_blue_sweater', 'sweat_grey_art', 'cardigan_blue_btn'], gap: 1.12 }
   ];
 
   var stage = document.getElementById('crush3d');
@@ -338,7 +341,73 @@
   scene.add(wallShadow);
 
   /* ------------------------------------------------------------------
-     벽면 은은한 빛 번짐 (간판 없이 트랙 조명만)
+     간판 — J.shop (미니멀 웜톤 · 브라운)
+     Plus Jakarta Sans 700 · #8c6849 · letter-spacing .06em
+  ------------------------------------------------------------------ */
+  var signGroup = new THREE.Group();
+  scene.add(signGroup);
+
+  function applySignScale() {
+    var a = camera.aspect || aspect;
+    var sc = a < 0.62 ? 0.52 : (a < 1.0 ? 0.66 : 1);
+    for (var i = 0; i < signGroup.children.length; i++) {
+      var m = signGroup.children[i];
+      m.scale.set(sc, sc, 1);
+      m.position.y = sc < 1 ? 3.36 : 3.24;
+    }
+  }
+
+  function buildSign() {
+    while (signGroup.children.length) {
+      var old = signGroup.children.pop();
+      if (old.material) {
+        if (old.material.map) old.material.map.dispose();
+        old.material.dispose();
+      }
+      if (old.geometry) old.geometry.dispose();
+    }
+
+    var w = 1600, h = 430, c = makeCanvas(w, h), x = c.getContext('2d');
+    var family = '"Plus Jakarta Sans", "Pretendard", -apple-system, "Helvetica Neue", Arial, sans-serif';
+    x.clearRect(0, 0, w, h);
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+
+    x.font = '700 200px ' + family;
+    if (x.letterSpacing !== undefined) x.letterSpacing = '12px';
+    x.fillStyle = '#8c6849';
+    x.fillText('J.shop', w / 2, 168);
+
+    x.font = '600 30px ' + family;
+    if (x.letterSpacing !== undefined) x.letterSpacing = '14px';
+    x.fillStyle = 'rgba(32,27,23,0.42)';
+    x.fillText('CURATED SELECT SHOP', w / 2, 282);
+
+    var tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    var mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.66, 1.25),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+    );
+    mesh.position.set(0, 3.24, ROOM.wallZ + 0.06);
+    signGroup.add(mesh);
+    applySignScale();
+  }
+
+  var signDrawn = false;
+  function readySign() { signDrawn = true; buildSign(); }
+
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('700 220px "Plus Jakarta Sans"')
+      .then(function () { return document.fonts.ready; })
+      .then(readySign, readySign);
+  } else {
+    readySign();
+  }
+
+  /* ------------------------------------------------------------------
+     벽면 은은한 빛 번짐 (간판 뒤 트랙 조명)
   ------------------------------------------------------------------ */
   var wallGlow = new THREE.Mesh(
     new THREE.PlaneGeometry(10.5, 5.2),
@@ -566,7 +635,7 @@
 
     var ids = cat.ids;
     var n = ids.length;
-    var gap = GAP;
+    var gap = cat.gap || GAP;
     var totalW = (n - 1) * gap;
     var startX = -totalW / 2;
 
@@ -962,6 +1031,7 @@
     }
     renderer.setSize(W, H);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    applySignScale();
   });
 
   document.documentElement.classList.add('cr3d-on');
@@ -979,7 +1049,8 @@
         items: items.length,
         category: currentCat,
         panelOpen: !!openId,
-        clean: clean
+        clean: clean,
+        sign: signDrawn ? 'ok' : 'wait'
       };
     },
     setClean: function (v) { setClean(v); },
