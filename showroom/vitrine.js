@@ -63,8 +63,8 @@
 
   // 전체 탭은 10벌 + 앞뒤로 섞은 5벌 = 15벌로 레일을 채운다
   var ALL_IDS = ['nordic_grey', 'puffer_black_knit', 'cardigan_blue_btn', 'tweed_brown_patch', 'sweat_grey_art',
-    'boucle_cream', 'plaid_brown', 'tweed_blue_belt', 'fur_ivory', 'nordic_blue_sweater',
-    'sweat_grey_art2', 'nordic_grey2', 'puffer_black_knit2', 'plaid_brown2', 'tweed_blue_belt2'];
+    'boucle_cream', 'plaid_brown', 'tweed_blue_belt', 'fur_ivory', 'plaid_brown2',
+    'nordic_blue_sweater', 'sweat_grey_art2', 'puffer_black_knit2', 'tweed_blue_belt2', 'nordic_grey2'];
 
   // 반복 배치용 복제본 — 같은 상품(같은 누끼·이름)을 다른 자리에 한 번 더
   ['sweat_grey_art', 'nordic_grey', 'puffer_black_knit', 'plaid_brown', 'tweed_blue_belt'].forEach(function (id) {
