@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf9f5">
+<title>3D 쇼룸</title>
+<meta name="description" content="행거에 걸린 옷을 좌우로 넘겨보는 3D 쇼룸">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e85a34'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="vitrine.css">
+</head>
+<body>
+
+<section id="crush3d" aria-label="3D 행거 쇼룸">
+
+  <div class="cr3d-loading">
+    <div class="cr3d-spin"></div>
+    <span>3D SHOWROOM</span>
+  </div>
+
+  <div class="cr3d-edge" aria-hidden="true"></div>
+
+  <header class="cr3d-bar">
+    <nav class="cr3d-tabs" role="tablist" aria-label="카테고리"></nav>
+  </header>
+
+  <button type="button" class="cr3d-uitoggle" id="cr3dUiToggle" aria-pressed="false" aria-label="UI 숨기기">UI 숨김</button>
+
+  <article class="cr3d-card" aria-live="polite">
+    <div class="cr3d-card-thumb"><img alt="" draggable="false"></div>
+    <div class="cr3d-card-body">
+      <p class="cr3d-cat"></p>
+      <h2></h2>
+      <p class="cr3d-price"></p>
+    </div>
+    <button type="button" class="cr3d-card-open">자세히 보기</button>
+  </article>
+
+  <div class="cr3d-panel" role="dialog" aria-label="상품 정보" aria-modal="false">
+    <button type="button" class="cr3d-panel-x" aria-label="닫기">✕</button>
+    <p class="cr3d-cat"></p>
+    <h2></h2>
+    <p class="cr3d-price"></p>
+    <p class="cr3d-meta"></p>
+    <div class="cr3d-actions">
+      <a class="cr3d-more" href="#">상품 상세보기 →</a>
+      <button type="button" class="cr3d-close">닫기</button>
+    </div>
+  </div>
+
+</section>
+
+<script src="three.min.js"></script>
+<script src="vitrine.js"></script>
+</body>
+</html>
