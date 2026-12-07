@@ -74,9 +74,9 @@
   });
 
   var CATS = [
-    { id: 'all',   name: '전체',    ids: ALL_IDS, gap: 0.84 },
-    { id: 'outer', name: '아우터',  ids: ['boucle_cream', 'plaid_brown', 'tweed_blue_belt', 'fur_ivory', 'puffer_black_knit', 'tweed_brown_patch'], gap: 1.02 },
-    { id: 'top',   name: '상의·니트', ids: ['nordic_grey', 'nordic_blue_sweater', 'sweat_grey_art', 'cardigan_blue_btn'], gap: 1.12 }
+    { id: 'all',   name: '전체',    ids: ALL_IDS, gap: 1.08 },
+    { id: 'outer', name: '아우터',  ids: ['boucle_cream', 'plaid_brown', 'tweed_blue_belt', 'fur_ivory', 'puffer_black_knit', 'tweed_brown_patch'], gap: 1.28 },
+    { id: 'top',   name: '상의·니트', ids: ['nordic_grey', 'nordic_blue_sweater', 'sweat_grey_art', 'cardigan_blue_btn'], gap: 1.36 }
   ];
 
   var stage = document.getElementById('crush3d');
@@ -146,8 +146,8 @@
   var portrait = aspect < 1.0;
   // 모바일 세로: 화면이 좁아 FOV 를 조금 넓히고 카메라를 물려 5벌 이상이 한눈에 보이게
   var VIEW = {
-    portrait:  { fov: 56, radius: 9.2, camY: 1.78, targetY: 1.84 },
-    landscape: { fov: 40, radius: 8.5, camY: 1.68, targetY: 1.86 }
+    portrait:  { fov: 50, radius: 5.7, camY: 1.72, targetY: 1.78 },
+    landscape: { fov: 40, radius: 5.5, camY: 1.65, targetY: 1.78 }
   };
   function viewPreset(p) { return p ? VIEW.portrait : VIEW.landscape; }
   camera.fov = viewPreset(portrait).fov;
@@ -353,7 +353,7 @@
     for (var i = 0; i < signGroup.children.length; i++) {
       var m = signGroup.children[i];
       m.scale.set(sc, sc, 1);
-      m.position.y = sc < 1 ? 3.36 : 3.24;
+      m.position.y = sc < 1 ? 3.50 : 3.42;
     }
   }
 
@@ -458,7 +458,7 @@
   var steel = new THREE.MeshStandardMaterial({ color: 0xeceef0, roughness: 0.34, metalness: 0.55 });
   var steelSoft = new THREE.MeshStandardMaterial({ color: 0xf6f7f8, roughness: 0.5, metalness: 0.35 });
 
-  var RAIL = { y: 2.16, len: 15.6, z: -0.15 };
+  var RAIL = { y: 2.48, len: 19.6, z: -0.15 };
   var GAP = 0.84;
   var POST_X = 7.4;
 
@@ -540,7 +540,7 @@
   /* ------------------------------------------------------------------
      의류 (누끼 텍스처)
   ------------------------------------------------------------------ */
-  var GARMENT = { w: 1.16, h: 1.647 };
+  var GARMENT = { w: 1.50, h: 2.13 };
   var HOOK_TOP = 0.076;
 
   var rackGroup = new THREE.Group();
