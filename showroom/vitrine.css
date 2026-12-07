@@ -175,10 +175,12 @@ body.cr3d-on {
   opacity: 0 !important;
   transform: translateY(14px) !important;
   pointer-events: none !important;
+  visibility: hidden !important;
 }
 #crush3d.cr3d-clean .cr3d-panel {
   opacity: 0 !important;
   pointer-events: none !important;
+  visibility: hidden !important;
 }
 #crush3d.cr3d-clean::before,
 #crush3d.cr3d-clean::after { opacity: 0; }

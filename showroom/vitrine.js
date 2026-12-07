@@ -268,7 +268,7 @@
   /* ------------------------------------------------------------------
      방 (벽 / 바닥 / 천장)
   ------------------------------------------------------------------ */
-  var ROOM = { floorY: 0, wallZ: -1.75, sideX: 6.6, ceilY: 5.0 };
+  var ROOM = { floorY: 0, wallZ: -1.75, sideX: 6.6, ceilY: 7.2 };
 
   var wallMat = new THREE.MeshStandardMaterial({
     map: wallTexture(), color: 0xfff7f3, roughness: 0.95, metalness: 0.0
